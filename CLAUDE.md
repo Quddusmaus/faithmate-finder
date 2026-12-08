@@ -64,6 +64,10 @@ Deliberately left in place: the `comped_users` table and `useCompStatus` (harmle
 
 One asymmetry to know: because everyone is `premium`, super-likes are capped at 5/day (`useSuperLikeLimits.ts`), while likes and calls are unlimited.
 
+### Pre-launch notice (required until launch)
+
+Every member must get the pre-launch notice ("A note from the Uniting Hearts team": not launched yet, profiles not verified, use care). A trigger on `auth.users` INSERT calls the `send-prelaunch-notice` edge function, which sends it through Resend and records it in `public.prelaunch_notices` (one row per member per `NOTICE_VERSION`). That table is the proof of who was told and when: check it rather than assuming emails went out. The wording lives in `supabase/functions/send-prelaunch-notice/notice.ts`; bump `NOTICE_VERSION` when it changes. Until launch this notice replaces the profile welcome email (`on_new_profile_welcome` is dropped; `send_welcome_email()` is kept for after launch).
+
 ## E2E tests
 
 Playwright, `testDir: ./e2e`, `workers: 1`, `fullyParallel: false`, retries 1, baseURL `http://localhost:8080`. `webServer` auto-starts `npm run dev` and reuses an existing server.
