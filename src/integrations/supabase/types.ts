@@ -25,6 +25,7 @@ export type Database = {
           submitted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_response?: string | null
           appeal_reason: string
@@ -54,6 +55,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -74,15 +76,16 @@ export type Database = {
           created_at: string
           id: string
           receiver_id: string
-          signal_data: Json
+          signal_data: NonNullable<Json>
           signal_type: string
         }
+        ComputedFields: never
         Insert: {
           caller_id: string
           created_at?: string
           id?: string
           receiver_id: string
-          signal_data: Json
+          signal_data: NonNullable<Json>
           signal_type: string
         }
         Update: {
@@ -90,7 +93,7 @@ export type Database = {
           created_at?: string
           id?: string
           receiver_id?: string
-          signal_data?: Json
+          signal_data?: NonNullable<Json>
           signal_type?: string
         }
         Relationships: []
@@ -103,6 +106,7 @@ export type Database = {
           reason: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -132,6 +136,7 @@ export type Database = {
           subject: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -167,6 +172,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           call_count?: number
           call_date?: string
@@ -194,6 +200,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -221,6 +228,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -253,6 +261,7 @@ export type Database = {
           photo_urls: string[] | null
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           bio?: string | null
@@ -297,6 +306,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           component_stack?: string | null
           created_at?: string
@@ -336,6 +346,7 @@ export type Database = {
           liked_user_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -373,6 +384,7 @@ export type Database = {
           ip_address: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           email: string
@@ -397,6 +409,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -430,6 +443,7 @@ export type Database = {
           receiver_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -473,6 +487,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_likes?: boolean
@@ -505,6 +520,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_key?: string | null
@@ -541,6 +557,7 @@ export type Database = {
           user_id: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_result?: Json | null
@@ -578,6 +595,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -634,6 +652,7 @@ export type Database = {
           user_id: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           bio?: string | null
@@ -691,6 +710,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -724,6 +744,7 @@ export type Database = {
           super_liked_user_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -745,6 +766,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -769,6 +791,7 @@ export type Database = {
           submitted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           rejection_reason?: string | null
@@ -795,6 +818,7 @@ export type Database = {
           id: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -815,6 +839,7 @@ export type Database = {
           user1_id: string | null
           user2_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "likes_user_id_fkey"
@@ -844,7 +869,10 @@ export type Database = {
         Returns: boolean
       }
       delete_user_data: { Args: { target_user_id: string }; Returns: undefined }
-      get_internal_webhook_secret: { Args: never; Returns: string }
+      get_internal_webhook_secret: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_today_call_count: { Args: { p_user_id: string }; Returns: number }
       get_today_like_count: { Args: { p_user_id: string }; Returns: number }
       get_today_super_like_count: {
